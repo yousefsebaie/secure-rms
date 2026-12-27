@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5001:5001"
+    environment:
+      # Fails to start unless JWT_SECRET is set in the shell or an .env file.
+      - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET to a long random value}
+      - DB_PATH=/app/data/app.db
+    volumes:
+      - rms-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rms-data:
